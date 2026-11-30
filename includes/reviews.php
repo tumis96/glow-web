@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/bootstrap.php';
 
-const REVIEW_SERVICES = ['Svatební líčení', 'Zkouška svatebního líčení', 'Plesové líčení', 'Denní líčení', 'Líčení na focení', 'Účes', 'Kurz líčení', 'Jiné'];
+const REVIEW_SERVICES = ['Svatební líčení', 'Zkouška svatebního líčení', 'Plesové líčení', 'Denní líčení', 'Líčení na focení', 'Účes', 'Kosmetika', 'Obočí', 'Kurz líčení', 'Jiné'];
 const REVIEW_TEXT_MIN = 20;
 const REVIEW_TEXT_MAX = 1200;
 const REVIEW_NAME_MAX = 80;

@@ -25,10 +25,13 @@ function ruleForDay(string $date, array $serviceIds): ?array {
 
 /** Vysvětlení, kdy služby jdou objednat (pro hlášku „Plesové líčení dělám v pátek…“). */
 function availabilityText(array $serviceIds): string {
-    $labels = [];
+    $labels = []; $combo = [];
     foreach (availabilityRules() as $rule) {
-        if (!array_diff($serviceIds, $rule['services'])) $labels[] = $rule['label'];
+        if (array_diff($serviceIds, $rule['services'])) continue;
+        if (!empty($rule['combo'])) $combo[] = $rule['label']; else $labels[] = $rule['label'];
     }
+    if (!$labels) $labels = $combo;   // kombinační pravidlo se uvádí, jen když služby nepokrývá žádné běžné
+    $labels = array_values(array_unique($labels));
     if (!$labels) return 'Tuhle kombinaci služeb bohužel nejde objednat v jednom termínu – vyber je zvlášť.';
     return 'Tyto služby dělám ' . implode(' a ', $labels) . '.';
 }

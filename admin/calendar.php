@@ -36,15 +36,22 @@ function fmtPhoneCal(string $p): string {
 }
 $statusLabel = ['pending' => 'Čeká na potvrzení', 'awaiting_deposit' => 'Čeká na zálohu', 'confirmed' => 'Potvrzeno'];
 
-/** Barva v kalendáři: wed = svatba, ples = plesové/festivalové líčení a plesový balíček, lic = ostatní líčení, účesy, focení, zkoušky, kurz. */
+/**
+ * Barva v kalendáři: wed = svatba, ples = plesové líčení a plesový balíček (i dřívější festivalové),
+ * kos = kosmetika (všechny typy jednou barvou), obo = laminace / barvení obočí, lic = ostatní líčení, účesy, focení, zkoušky, kurz.
+ * Když rezervace kombinuje víc typů, vyhrává první v tomto pořadí.
+ */
 const PLES_SERVICES = ['plesove', 'festivalove', 'balicek-ples'];
 function bookingCategory(array $b): string {
     if ($b['kind'] === 'wedding') return 'wed';
     $ids = json_decode((string)($b['services_json'] ?? '[]'), true);
-    if (is_array($ids) && array_intersect($ids, PLES_SERVICES)) return 'ples';
+    if (!is_array($ids)) return 'lic';
+    if (array_intersect($ids, PLES_SERVICES)) return 'ples';
+    foreach ($ids as $id) if (str_starts_with((string)$id, 'kos-')) return 'kos';
+    foreach ($ids as $id) if (str_starts_with((string)$id, 'oboci-')) return 'obo';
     return 'lic';
 }
-$catLabel = ['wed' => 'Svatba', 'ples' => 'Ples', 'lic' => 'Líčení / účes'];
+$catLabel = ['wed' => 'Svatba', 'ples' => 'Ples', 'kos' => 'Kosmetika', 'obo' => 'Obočí', 'lic' => 'Líčení / účes'];
 
 foreach ($bookings as $b) {
     $isWedding = $b['kind'] === 'wedding';
@@ -109,7 +116,7 @@ unset($items);
 $monthNames = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
 $title = mb_convert_case($monthNames[$month - 1], MB_CASE_TITLE, 'UTF-8') . ' ' . $year;
 $offset = ((int)date('N', strtotime($first))) - 1;   // Po = 0
-$counts = ['lic' => 0, 'ples' => 0, 'wed' => 0, 'wait' => 0, 'block' => count($blocks)];
+$counts = ['lic' => 0, 'ples' => 0, 'wed' => 0, 'kos' => 0, 'obo' => 0, 'wait' => 0, 'block' => count($blocks)];
 foreach ($bookings as $b) { $counts[bookingCategory($b)]++; if ($b['status'] !== 'confirmed') $counts['wait']++; }
 
 adminPage('Kalendář', function () use ($m, $prev, $next, $title, $year, $month, $daysInMonth, $offset, $byDay, $today, $counts) {
@@ -137,6 +144,8 @@ adminPage('Kalendář', function () use ($m, $prev, $next, $title, $year, $month
       .ci--lic { background: #e6f2e7; border-color: #9fc8a6; }
       .ci--ples { background: #e4ecf8; border-color: #9db5dd; }
       .ci--wed { background: #f4e4f0; border-color: #d39cc4; }
+      .ci--kos { background: #fbe9da; border-color: #e0ab7c; }
+      .ci--obo { background: #f6f1cf; border-color: #cdbb62; }
       .ci--wait { border-style: dashed; border-width: 1.5px; }
       .ci--wait b::before { content: "? "; color: #8a5a12; }
       .ci--block { background: #eee9e8; border-color: #ddd5d3; color: var(--muted); }
@@ -173,6 +182,8 @@ adminPage('Kalendář', function () use ($m, $prev, $next, $title, $year, $month
     <div class="calx-legend">
       <span><i style="background:#f4e4f0;border:1px solid #d39cc4"></i>Svatba (<?= $counts['wed'] ?> tento měsíc)</span>
       <span><i style="background:#e4ecf8;border:1px solid #9db5dd"></i>Ples (<?= $counts['ples'] ?>)</span>
+      <span><i style="background:#fbe9da;border:1px solid #e0ab7c"></i>Kosmetika (<?= $counts['kos'] ?>)</span>
+      <span><i style="background:#f6f1cf;border:1px solid #cdbb62"></i>Laminace a barvení obočí (<?= $counts['obo'] ?>)</span>
       <span><i style="background:#e6f2e7;border:1px solid #9fc8a6"></i>Líčení, účes, focení, zkouška, kurz (<?= $counts['lic'] ?>)</span>
       <span><i class="is-wait"></i>Čárkovaně s otazníkem = čeká na potvrzení / zálohu (<?= $counts['wait'] ?>)</span>
       <span><i style="background:#eee9e8;border:1px solid #ddd5d3"></i>Blokace (<?= $counts['block'] ?>)</span>

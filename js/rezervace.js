@@ -151,7 +151,9 @@
   const sluzba = id => CFG.services[id];
   const vybraneSluzby = () => stav.sluzby.map(sluzba);
   const delkaCelkem = () => vybraneSluzby().reduce((s, x) => s + x.duration, 0) * stav.osoby;
-  const cenaCelkem = () => vybraneSluzby().reduce((s, x) => s + x.price, 0) * stav.osoby;
+  // cena se násobí počtem osob, pokud služba nemá pevnou cenu pro daný počet (kurz pro 2 osoby)
+  const cenaSluzby = (x, osob) => (x.priceByPersons && x.priceByPersons[osob] != null) ? Number(x.priceByPersons[osob]) : x.price * osob;
+  const cenaCelkem = () => vybraneSluzby().reduce((s, x) => s + cenaSluzby(x, stav.osoby), 0);
   const cenaOd = () => vybraneSluzby().some(x => x.from);
   const nazevSluzeb = () => vybraneSluzby().map(x => x.name).join(' + ');
 
@@ -238,7 +240,8 @@
         const b = document.createElement('b');
         b.textContent = s.name;
         const small = document.createElement('small');
-        small.textContent = formatDelka(s.duration) + ' · ' + formatCena(s.price, s.from);
+        small.textContent = formatDelka(s.duration) + ' · ' + formatCena(s.price, s.from)
+          + (s.priceByPersons && s.priceByPersons[2] != null ? ' · 2' + NBSP + 'osoby ' + formatCena(Number(s.priceByPersons[2])) : '');
         lab.appendChild(input);
         lab.appendChild(b);
         lab.appendChild(small);
@@ -308,7 +311,7 @@
     // Nápověda k počtu osob
     if (max < CFG.limits.maxPersons) {
       const omezujici = vybraneSluzby().filter(s => s.maxPersons === max).map(s => s.name).join(' a ');
-      el.osobyHint.textContent = omezujici + (max === 1 ? ' je jen pro jednu osobu.' : ' je nejvýše pro ' + formatOsoby(max) + '.');
+      el.osobyHint.textContent = omezujici + (max === 1 ? ' je vždy jen pro jednu osobu.' : ' je nejvýše pro ' + formatOsoby(max) + '.');
     } else {
       el.osobyHint.textContent = 'Líčím jednu osobu po druhé, délka i' + NBSP + 'cena se násobí počtem osob.';
     }

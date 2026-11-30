@@ -88,7 +88,7 @@ adminPage('Nová rezervace', function () use ($cat, $groups, $limits, $old, $err
               <option value="<?= $i ?>"<?= $old['persons'] === $i ? ' selected' : '' ?>><?= $i ?> <?= $i === 1 ? 'osoba' : 'osoby' ?></option>
             <?php endfor; ?>
           </select>
-          <span class="hint">Délka i&nbsp;cena se násobí počtem osob. Kurz sebelíčení je nejvýš pro 2.</span>
+          <span class="hint">Délka i&nbsp;cena se násobí počtem osob. Kurz a&nbsp;obočí jsou nejvýš pro 2 (kurz ve dvou 4&nbsp;500&nbsp;Kč), kosmetika jen pro 1.</span>
         </div>
       </div>
 

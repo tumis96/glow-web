@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Hind:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=202610271930">
+  <link rel="stylesheet" href="css/style.css?v=202611302300">
   <style>
     /* jen pro tuto stránku: chyby ve formuláři, shrnutí poptávky, zálohový blok */
     .field.is-invalid input, .field.is-invalid textarea { border-color: #b04a3f; }
@@ -166,6 +166,38 @@
             <span class="dur">30–60&nbsp;min</span>
             <p>Účes podle zkoušky.</p>
           </div>
+        </div>
+
+        <h3 class="mt-5" id="balicky">Svatební balíčky s&nbsp;kosmetikou a&nbsp;obočím</h3>
+        <p class="mt-1">Pleť, obočí, líčení i&nbsp;účes pod jednou střechou a&nbsp;o&nbsp;něco výhodněji než zvlášť. Doprava v&nbsp;ceně balíčků není, počítá se 10&nbsp;Kč/km.</p>
+        <div class="price-list mt-2">
+          <div class="price-item">
+            <h4>Full Package Wedding – kosmetika, obočí, vlasy a&nbsp;make&#8209;up</h4>
+            <span class="price">8&nbsp;500&nbsp;Kč</span>
+            <span class="dur">zvlášť 8&nbsp;900&nbsp;Kč</span>
+            <p>Kompletní kosmetické ošetření podle typu pleti, úprava, laminace a&nbsp;barvení obočí, zkouška líčení a&nbsp;líčení v&nbsp;den D, zkouška účesu a&nbsp;účes v&nbsp;den D.</p>
+          </div>
+          <div class="price-item">
+            <h4>Full Brow Wedding Ready – obočí, vlasy a&nbsp;make&#8209;up</h4>
+            <span class="price">7&nbsp;500&nbsp;Kč</span>
+            <span class="dur">zvlášť 7&nbsp;700&nbsp;Kč</span>
+            <p>Úprava, laminace a&nbsp;barvení obočí, zkouška líčení a&nbsp;líčení v&nbsp;den D, zkouška účesu a&nbsp;účes v&nbsp;den D.</p>
+          </div>
+          <div class="price-item">
+            <h4>Be Ready – kosmetika, obočí a&nbsp;make&#8209;up</h4>
+            <span class="price">6&nbsp;900&nbsp;Kč</span>
+            <span class="dur">zvlášť 7&nbsp;100&nbsp;Kč</span>
+            <p>Kompletní kosmetické ošetření podle typu pleti, úprava, laminace a&nbsp;barvení obočí, zkouška líčení a&nbsp;líčení v&nbsp;den D.</p>
+          </div>
+          <div class="price-item">
+            <h4>Brow Wedding Ready – obočí a&nbsp;make&#8209;up</h4>
+            <span class="price">5&nbsp;700&nbsp;Kč</span>
+            <span class="dur">zvlášť 5&nbsp;900&nbsp;Kč</span>
+            <p>Úprava, laminace a&nbsp;barvení obočí, zkouška líčení a&nbsp;líčení v&nbsp;den D.</p>
+          </div>
+        </div>
+        <div class="notice mt-3">
+          <strong>Jak balíček probíhá a&nbsp;jak se platí.</strong> Zkoušku i&nbsp;jednotlivé procedury (kosmetiku, laminaci) rozložíme do více návštěv před svatbou. Termín si držíš zálohou 1&nbsp;000&nbsp;Kč. Kosmetiku a&nbsp;laminaci platíš v&nbsp;den, kdy proběhnou. Zbytek ceny balíčku (po odečtení zálohy a&nbsp;už zaplacených procedur) a&nbsp;dopravu doplatíš v&nbsp;den svatby, nebo den po ní.
         </div>
 
         <h3 class="mt-5">Družičky, maminky a&nbsp;hosté</h3>
@@ -378,6 +410,18 @@
           </fieldset>
 
           <div class="field">
+            <label for="balicek">Zájem o&nbsp;svatební balíček</label>
+            <select id="balicek" name="balicek">
+              <option value="">Bez balíčku – jen líčení, případně účes</option>
+              <option>Full Package Wedding – kosmetika, obočí, vlasy a make-up (8 500 Kč)</option>
+              <option>Full Brow Wedding Ready – obočí, vlasy a make-up (7 500 Kč)</option>
+              <option>Be Ready – kosmetika, obočí a make-up (6 900 Kč)</option>
+              <option>Brow Wedding Ready – obočí a make-up (5 700 Kč)</option>
+            </select>
+            <span class="hint">Nepovinné. Co balíčky obsahují, najdeš ve <a href="#balicky">svatebním ceníku</a>.</span>
+          </div>
+
+          <div class="field">
             <label for="poznamka">Poznámka nebo přání</label>
             <textarea id="poznamka" name="poznamka" placeholder="Představa líčení, účesu, kdo všechno se bude líčit, cokoliv dalšího…"></textarea>
           </div>
@@ -471,8 +515,8 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=202610271930"></script>
-<script src="js/upravy.js?v=202610271930"></script>
+<script src="js/main.js?v=202611302300"></script>
+<script src="js/upravy.js?v=202611302300"></script>
 <script>
 /* Svatební poptávka – validace a odeslání na POST api/wedding.php (JSON).
    Odpověď: { ok, id, vs, deposit: {amount, account, vs, message, due, qr_url|null}, summary: {date, place, name} }
@@ -657,7 +701,8 @@
       persons_makeup: v('osob_liceni') ? parseInt(v('osob_liceni'), 10) : 1,
       persons_hair: v('osob_uces') ? parseInt(v('osob_uces'), 10) : 0,
       trial: zk.value === 'ano',
-      note: v('poznamka'),
+      // vybraný balíček jde Petře jako první řádek poznámky (API pro něj nemá vlastní pole)
+      note: (v('balicek') ? 'Zájem o balíček: ' + v('balicek') + (v('poznamka') ? '\n' : '') : '') + v('poznamka'),
       gdpr: true,
       website: v('website') // honeypot – má zůstat prázdné
     };
@@ -706,6 +751,7 @@
       ['Osob k líčení', v('osob_liceni') || '—'],
       ['Osob k účesu', v('osob_uces') || '—'],
       ['Zkouška líčení', zkouska ? 'ano' : 'ne'],
+      ['Balíček', v('balicek') || 'bez balíčku'],
       ['Poznámka', v('poznamka') || '—']
     ];
     var dl = document.getElementById('ok-shrnuti');

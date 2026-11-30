@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Hind:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=202611302350">
+  <link rel="stylesheet" href="css/style.css?v=202612010030">
   <style>
     /* jen pro tuto stránku: chyby ve formuláři, shrnutí poptávky, zálohový blok */
     .field.is-invalid input, .field.is-invalid textarea { border-color: #b04a3f; }
@@ -403,26 +403,28 @@
             </div>
           </div>
 
+          <!-- Balíček je před otázkou na zkoušku: všechny balíčky zkoušku obsahují, skript ji pak rovnou zaškrtne. Názvy voleb krátké, ať se na mobilu neořežou. -->
+          <div class="field">
+            <label for="balicek">Zájem o&nbsp;svatební balíček</label>
+            <select id="balicek" name="balicek">
+              <option value="">Bez balíčku</option>
+              <option>Full Package Wedding (8 500 Kč)</option>
+              <option>Full Brow Wedding Ready (7 500 Kč)</option>
+              <option>Be Ready (6 900 Kč)</option>
+              <option>Brow Wedding Ready (5 700 Kč)</option>
+            </select>
+            <span class="hint">Nepovinné. Co balíčky obsahují, najdeš ve <a href="#balicky">svatebním ceníku</a>.</span>
+          </div>
+
           <fieldset class="field" style="border:0;padding:0;margin:0;min-width:0">
             <legend style="font-size:14px;font-weight:600;padding:0">Zájem o&nbsp;zkoušku líčení *</legend>
             <div class="choice-grid choice-grid--2">
               <label class="choice"><input type="radio" name="zkouska" value="ano"><b>Ano, chci zkoušku</b><small>1&nbsp;000&nbsp;Kč, zároveň záloha na termín</small></label>
               <label class="choice"><input type="radio" name="zkouska" value="ne"><b>Ne, bez zkoušky</b><small>Záloha 1&nbsp;000&nbsp;Kč se odečte z&nbsp;ceny</small></label>
             </div>
+            <span class="hint" id="zkouska-balicek-hint" hidden>Vybraný balíček zkoušku líčení obsahuje, proto je rovnou zaškrtnutá.</span>
             <span class="error">Vyber prosím, jestli chceš zkoušku líčení.</span>
           </fieldset>
-
-          <div class="field">
-            <label for="balicek">Zájem o&nbsp;svatební balíček</label>
-            <select id="balicek" name="balicek">
-              <option value="">Bez balíčku – jen líčení, případně účes</option>
-              <option>Full Package Wedding – kosmetika, obočí, vlasy a make-up (8 500 Kč)</option>
-              <option>Full Brow Wedding Ready – obočí, vlasy a make-up (7 500 Kč)</option>
-              <option>Be Ready – kosmetika, obočí a make-up (6 900 Kč)</option>
-              <option>Brow Wedding Ready – obočí a make-up (5 700 Kč)</option>
-            </select>
-            <span class="hint">Nepovinné. Co balíčky obsahují, najdeš ve <a href="#balicky">svatebním ceníku</a>.</span>
-          </div>
 
           <div class="field">
             <label for="poznamka">Poznámka nebo přání</label>
@@ -518,8 +520,8 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=202611302350"></script>
-<script src="js/upravy.js?v=202611302350"></script>
+<script src="js/main.js?v=202612010030"></script>
+<script src="js/upravy.js?v=202612010030"></script>
 <script>
 /* Svatební poptávka – validace a odeslání na POST api/wedding.php (JSON).
    Odpověď: { ok, id, vs, deposit: {amount, account, vs, message, due, qr_url|null}, summary: {date, place, name} }
@@ -534,6 +536,22 @@
 
   var NBSP = ' ';
   var TELEFON = '+420' + NBSP + '604' + NBSP + '643' + NBSP + '157';
+
+  // Balíček vždy obsahuje zkoušku líčení: po výběru balíčku ji zaškrtneme a „bez zkoušky“ zamkneme
+  (function () {
+    var hint = document.getElementById('zkouska-balicek-hint');
+    var ano = form.querySelector('input[name="zkouska"][value="ano"]');
+    var ne = form.querySelector('input[name="zkouska"][value="ne"]');
+    function sladit() {
+      var maBalicek = form.balicek.value !== '';
+      if (maBalicek) ano.checked = true;
+      ne.disabled = maBalicek;
+      ne.closest('.choice').classList.toggle('is-disabled', maBalicek);
+      hint.hidden = !maBalicek;
+    }
+    form.balicek.addEventListener('change', sladit);
+    sladit();
+  })();
 
   // Datum svatby nejdřív zítra (stejně to hlídá i server)
   var today = new Date();

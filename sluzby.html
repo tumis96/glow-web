@@ -8,12 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Hind:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=202611302300">
+  <link rel="stylesheet" href="css/style.css?v=202611302350">
   <style>
     /* jen doplňky pro tuto stránku */
     [id] { scroll-margin-top: calc(var(--header-h) + 20px); }
     .quick-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 28px; }
-    .price-item .link-arrow { grid-column: 1 / -1; font-size: 12px; margin-top: 4px; }
+    /* odkaz Rezervovat: klikací plocha vysoká 44 px (dotyk), opticky zůstává na stejném místě */
+    .price-item .link-arrow { grid-column: 1 / -1; justify-self: start; font-size: 12px; min-height: 44px; margin-top: -6px; margin-bottom: -14px; }
     .price-item .badge { margin-left: 8px; vertical-align: middle; }
     .voucher { min-height: 240px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
     .voucher .voucher-title { font-family: var(--font-display); font-size: clamp(30px, 4vw, 40px); font-weight: 300; letter-spacing: .06em; text-transform: uppercase; line-height: 1.1; }
@@ -57,10 +58,9 @@
         <a class="btn btn-outline btn-sm" href="#kosmetika">Kosmetika</a>
         <a class="btn btn-outline btn-sm" href="#oboci">Obočí</a>
         <a class="btn btn-outline btn-sm" href="#svatebni">Svatební</a>
-        <a class="btn btn-outline btn-sm" href="#kurz">Kurz sebelíčení</a>
+        <a class="btn btn-outline btn-sm" href="#kurz">Kurz</a>
         <a class="btn btn-outline btn-sm" href="#doplnky">Doplňky</a>
         <a class="btn btn-outline btn-sm" href="#vyjezd">Výjezd</a>
-        <a class="btn btn-outline btn-sm" href="#storno">Storno</a>
         <a class="btn btn-outline btn-sm" href="#poukazy">Poukazy</a>
       </nav>
     </div>
@@ -184,7 +184,10 @@
           </div>
         </div>
         <div class="notice mt-3">
-          <strong>Balíček se rozkládá do více návštěv.</strong> Kosmetiku a&nbsp;obočí děláme s&nbsp;předstihem, líčení a&nbsp;účes až v&nbsp;den plesu. Kosmetiku a&nbsp;laminaci platíš v&nbsp;den, kdy proběhnou, zbytek ceny balíčku v&nbsp;den líčení. Termíny si domluvíme spolu – <a class="link" href="kontakt.html">napiš mi</a> nebo zavolej.
+          <strong>Balíček se rozkládá do více návštěv.</strong> Kosmetiku a&nbsp;obočí děláme s&nbsp;předstihem, líčení a&nbsp;účes až v&nbsp;den plesu. Kosmetiku a&nbsp;laminaci platíš v&nbsp;den, kdy proběhnou, zbytek ceny balíčku v&nbsp;den líčení. Termíny si domluvíme spolu.
+        </div>
+        <div class="hero-actions" style="justify-content:flex-start">
+          <a class="btn btn-outline" href="kontakt.html">Domluvit plesový balíček</a>
         </div>
       </div>
     </div>
@@ -366,8 +369,8 @@
             <div class="price-item">
               <h4>Kurz sebelíčení ve dvou</h4>
               <span class="price">4&nbsp;500&nbsp;Kč</span>
-              <p>Vezmi s&nbsp;sebou kamarádku, sestru nebo mamku. Cena je za obě dohromady; při rezervaci stačí zvolit 2&nbsp;osoby.</p>
-              <a class="link-arrow" href="rezervace.html?sluzba=kurz">Rezervovat</a>
+              <p>Vezmi s&nbsp;sebou kamarádku, sestru nebo mamku. Cena je za obě dohromady.</p>
+              <a class="link-arrow" href="rezervace.html?sluzba=kurz&amp;osoby=2">Rezervovat pro dvě</a>
             </div>
           </div>
         </div>
@@ -495,7 +498,7 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=202611302300"></script>
-<script src="js/upravy.js?v=202611302300"></script>
+<script src="js/main.js?v=202611302350"></script>
+<script src="js/upravy.js?v=202611302350"></script>
 </body>
 </html>

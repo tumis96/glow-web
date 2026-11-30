@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Hind:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=202611302300">
+  <link rel="stylesheet" href="css/style.css?v=202611302350">
   <style>
     /* jen pro tuto stránku: chyby ve formuláři, shrnutí poptávky, zálohový blok */
     .field.is-invalid input, .field.is-invalid textarea { border-color: #b04a3f; }
@@ -198,6 +198,9 @@
         </div>
         <div class="notice mt-3">
           <strong>Jak balíček probíhá a&nbsp;jak se platí.</strong> Zkoušku i&nbsp;jednotlivé procedury (kosmetiku, laminaci) rozložíme do více návštěv před svatbou. Termín si držíš zálohou 1&nbsp;000&nbsp;Kč. Kosmetiku a&nbsp;laminaci platíš v&nbsp;den, kdy proběhnou. Zbytek ceny balíčku (po odečtení zálohy a&nbsp;už zaplacených procedur) a&nbsp;dopravu doplatíš v&nbsp;den svatby, nebo den po ní.
+        </div>
+        <div class="hero-actions" style="justify-content:flex-start">
+          <a class="btn btn-outline" href="#poptavka">Poptat termín s&nbsp;balíčkem</a>
         </div>
 
         <h3 class="mt-5">Družičky, maminky a&nbsp;hosté</h3>
@@ -515,8 +518,8 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=202611302300"></script>
-<script src="js/upravy.js?v=202611302300"></script>
+<script src="js/main.js?v=202611302350"></script>
+<script src="js/upravy.js?v=202611302350"></script>
 <script>
 /* Svatební poptávka – validace a odeslání na POST api/wedding.php (JSON).
    Odpověď: { ok, id, vs, deposit: {amount, account, vs, message, due, qr_url|null}, summary: {date, place, name} }

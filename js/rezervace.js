@@ -769,8 +769,11 @@
     vykresliSluzby();
     aktualizujKrok1();
 
-    // Předvýběr služeb z URL (jedna nebo více přes čárku); neznámé ignorujeme
-    const zUrl = new URLSearchParams(location.search).get('sluzba');
+    // Předvýběr služeb z URL (jedna nebo více přes čárku); neznámé ignorujeme. Volitelně i počet osob (?osoby=2).
+    const parametry = new URLSearchParams(location.search);
+    const zUrl = parametry.get('sluzba');
+    const osobyUrl = parseInt(parametry.get('osoby'), 10);
+    if (osobyUrl >= 1 && osobyUrl <= CFG.limits.maxPersons) stav.osoby = osobyUrl;   // strop podle služby dorovná aktualizujKrok1()
     if (zUrl) {
       const poradi = Object.keys(CFG.services);
       stav.sluzby = zUrl.split(',').map(s => s.trim()).filter((id, i, arr) => CFG.services[id] && arr.indexOf(id) === i);
